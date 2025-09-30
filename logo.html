@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title></title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+      <h1 class="title"> </h1>
+      <p id=""></p>
+      <script src="script.js"></script>
+  </body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pulsing Crest Logo</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #fff; /* White background */
+  }
+
+  .logo-wrapper {
+    position: relative;
+    width: 260px;
+    height: 260px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .logo-wrapper img {
+    width: 70%;
+    height: auto;
+    position: relative;
+    z-index: 3;
+  }
+
+  .pulse {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 120%;
+    height: 120%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: radial-gradient(circle, #e13a33 0%, transparent 70%);
+    opacity: 0.6;
+    z-index: 1;
+    animation: pulseAnim 1.8s ease-in-out infinite;
+    filter: blur(20px);
+  }
+
+  .ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 90%;
+    height: 90%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    border: 2px solid rgba(225,58,51,0.5);
+    border-top-color: transparent;
+    border-bottom-color: transparent;
+    animation: spin 6s linear infinite;
+    z-index: 2;
+  }
+
+  @keyframes pulseAnim {
+    0%   { transform: translate(-50%, -50%) scale(0.9); opacity: 0.6; }
+    50%  { transform: translate(-50%, -50%) scale(1.1); opacity: 1; }
+    100% { transform: translate(-50%, -50%) scale(0.9); opacity: 0.6; }
+  }
+
+  @keyframes spin {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to   { transform: translate(-50%, -50%) rotate(360deg); }
+  }
+</style>
+</head>
+<body>
+  <div class="logo-wrapper">
+    <!-- Base64 encoded Academic City crest logo -->
+    <img src="https://www.learnghana.com/wp-content/uploads/2019/07/ac-l.png" alt="Crest Logo">
+    <div class="pulse"></div>
+    <div class="ring"></div>
+  </div>
+</body>
+</html>
